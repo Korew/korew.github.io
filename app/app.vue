@@ -11,16 +11,17 @@ const i18nHead = useLocaleHead({ seo: true })
 const { t } = useI18n()
 const route = useRoute()
 const { isUkrainianOnly } = useBlogTranslation()
+const { public: { siteUrl } } = useRuntimeConfig()
 
 const localeLinks = computed(() => {
   const links = i18nHead.value.link ?? []
-  if (!isUkrainianOnly.value) {
-    return links
-  }
-
   return links
-    .filter(link => link.rel !== 'alternate' || link.hreflang?.startsWith('uk'))
-    .map(link => ({ ...link, href: link.href?.replace(/\/+$/, '/') }))
+    .filter(link => !isUkrainianOnly.value || link.rel !== 'alternate' ||
+      link.hreflang?.startsWith('uk'))
+    .map(link => ({
+      ...link,
+      href: link.href ? new URL(link.href.replace(/\/+$/, '/'), siteUrl).href : undefined,
+    }))
 })
 
 const siteName = computed(() => t('Roman Korenchuk'))
@@ -59,7 +60,8 @@ useHead(() => ({
     { rel: 'manifest', href: '/site.webmanifest' },
   ],
   meta: [
-    ...(i18nHead.value.meta ?? []),
+    ...(i18nHead.value.meta ?? [])
+      .filter(meta => !isUkrainianOnly.value || meta.property !== 'og:locale:alternate'),
     { name: 'apple-mobile-web-app-title', content: 'Roman Korenchuk' },
   ],
 }))

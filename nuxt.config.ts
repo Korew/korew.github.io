@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
+import { addServerTemplate, addTypeTemplate } from 'nuxt/kit'
 import { loadEnv } from 'vite'
 
 const env = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '')
@@ -21,6 +22,7 @@ if (enableHints) {
 
 type NuxtPageNode = {
   file?: string
+  path?: string
   children?: NuxtPageNode[]
 }
 
@@ -40,6 +42,13 @@ const stripInternalPages = (pages: NuxtPageNode[]) => {
   }
 }
 
+const getStaticPagePaths = (pages: NuxtPageNode[], parent = ''): string[] =>
+  pages.flatMap((page) => {
+    const path = page.path?.startsWith('/') ? page.path : `${parent}/${page.path ?? ''}`
+    const children = getStaticPagePaths(page.children ?? [], path.replace(/\/+$/, ''))
+    return page.file && !path.includes(':') ? [path, ...children] : children
+  })
+
 if (!siteUrl) {
   throw new Error('NUXT_PUBLIC_SITE_URL is required')
 }
@@ -55,6 +64,24 @@ export default defineNuxtConfig({
     '@nuxt/test-utils',
     '@nuxt/ui',
     '@nuxtjs/i18n',
+    (_options, nuxt) => {
+      addServerTemplate({
+        filename: '#sitemap-pages',
+        getContents: () => {
+          const paths = getStaticPagePaths(nuxt.apps.default?.pages ?? [])
+          return `export default ${JSON.stringify(paths)}`
+        },
+      })
+      addTypeTemplate({
+        filename: 'types/sitemap-pages.d.ts',
+        getContents: () => `
+declare module '#sitemap-pages' {
+  const paths: readonly string[]
+  export default paths
+}
+`,
+      }, { nuxt: true, nitro: true })
+    },
   ],
   devtools: { enabled: false },
 
@@ -66,6 +93,10 @@ export default defineNuxtConfig({
     },
   },
   compatibilityDate: '2025-07-15',
+
+  nitro: {
+    prerender: { routes: ['/sitemap.xml', '/robots.txt'] },
+  },
 
   vite: {
     plugins: [tailwindcss()],

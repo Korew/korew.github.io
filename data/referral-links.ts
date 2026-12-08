@@ -1,5 +1,5 @@
-// Replace the URLs here with your own referral links.
-export const referralLinks: Readonly<Record<string, string>> = {
+// Leave a URL empty or omit the entry to show plain text.
+export const referralLinks: Readonly<Partial<Record<string, string>>> = {
   privatBank: 'https://www.privat24.ua/invite/kz0rc',
   inzhur: 'https://www.inzhur.reit/r/XzGL9Z5Fr47gvDEYXn0tx',
   sense: 'https://app.sensebank.ua/0M39',

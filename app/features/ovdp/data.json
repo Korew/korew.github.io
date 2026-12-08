@@ -1,0 +1,200 @@
+{
+  "snapshotDate": "2026-12-07",
+  "articleDate": "2026-12-08",
+  "currency": "UAH",
+  "locale": "uk-UA",
+  "case": {
+    "initialCreditLimit": 90000,
+    "totalCreditLimit": 845000,
+    "portfolioValue": 860536.98,
+    "actualBondCount": 824,
+    "dailyPortfolioAccrual": 363.18,
+    "historicalRecordedProfit": 59425.13,
+    "cardCount": 10,
+    "bankCount": 7
+  },
+  "monthlyProfit": [
+    {
+      "month": "2026-02",
+      "amount": 1324.11
+    },
+    {
+      "month": "2026-03",
+      "amount": 1583.01
+    },
+    {
+      "month": "2026-04",
+      "amount": 2764.38
+    },
+    {
+      "month": "2026-05",
+      "amount": 5170.08
+    },
+    {
+      "month": "2026-06",
+      "amount": 6119.45
+    },
+    {
+      "month": "2026-07",
+      "amount": 7756.16
+    },
+    {
+      "month": "2026-08",
+      "amount": 7817.81
+    },
+    {
+      "month": "2026-09",
+      "amount": 8354.79
+    },
+    {
+      "month": "2026-10",
+      "amount": 9267.67
+    },
+    {
+      "month": "2026-11",
+      "amount": 9267.67
+    }
+  ],
+  "portfolioAllocationRounded": [
+    {
+      "id": "inzhur-special",
+      "label": "Inzhur — спеціальна пропозиція",
+      "amount": 385000
+    },
+    {
+      "id": "icu-fix",
+      "label": "ICU — Гнучкий ФІКС",
+      "amount": 62000
+    },
+    {
+      "id": "icu-long-term",
+      "label": "ICU — довгострокові ОВДП",
+      "amount": 413000
+    }
+  ],
+  "cards": [
+    {
+      "bank": "Sense Bank",
+      "product": "RED 2.0",
+      "limit": 200000,
+      "partner": "sense"
+    },
+    {
+      "bank": "Sense Bank",
+      "product": "Вигода",
+      "limit": 150000,
+      "partner": "sense"
+    },
+    {
+      "bank": "Sense Bank",
+      "product": "Sense",
+      "limit": 50000,
+      "partner": "sense"
+    },
+    {
+      "bank": "Sense Bank",
+      "product": "Caméléon",
+      "limit": 50000,
+      "partner": "sense"
+    },
+    {
+      "bank": "ПриватБанк",
+      "product": "Універсальна + Pro",
+      "limit": 200000,
+      "partner": "privatBank"
+    },
+    {
+      "bank": "NovaPay",
+      "product": "Кредитна картка",
+      "limit": 60000,
+      "partner": "novaPay"
+    },
+    {
+      "bank": "monobank",
+      "product": "Чорна картка",
+      "limit": 55000,
+      "partner": "monobank"
+    },
+    {
+      "bank": "VST Bank",
+      "product": "Кредитна картка",
+      "limit": 50000,
+      "partner": "vstBank"
+    },
+    {
+      "bank": "Капібанк",
+      "product": "Кредитна картка",
+      "limit": 25000
+    },
+    {
+      "bank": "Банк Кредит Дніпро",
+      "product": "Кредитна картка",
+      "limit": 5000,
+      "partner": "creditDnipro"
+    }
+  ],
+  "calculator": {
+    "bondPrice": 1045,
+    "monthlyFeePerCard": 27,
+    "defaultCreditLimit": 200000,
+    "defaultCardCount": 2,
+    "defaultScenario": "base",
+    "base": {
+      "dailyAccrualPerBond": 0.4,
+      "investedDaysPerMonth": 27
+    },
+    "pro": {
+      "dailyAccrualPerBond": 0.44,
+      "investedDaysPerMonth": 29,
+      "residualAnnualTotalReturn": 0.16
+    }
+  },
+  "fundingFees": {
+    "diiaUkrgasbankRate": 0.002,
+    "icuPortmoneRate": 0.0015,
+    "privatGatewayRate": 0.005,
+    "privatGatewayMin": 3,
+    "privatGatewayMax": 50,
+    "defaultAmount": 100000,
+    "illustrativeMaxCreditAmount": 199950
+  },
+  "referral": {
+    "primaryPartner": "inzhur",
+    "standardCertificateCount": 20,
+    "historicalNetDividendPerCertificate": 0.0808,
+    "dividendMonth": "2026-11",
+    "saleLockMonths": 12
+  },
+  "screenshotEvidence": {
+    "privatQuotes": [
+      {
+        "credited": 1000,
+        "gatewayFee": 5,
+        "total": 1005
+      },
+      {
+        "credited": 199950,
+        "gatewayFee": 50,
+        "total": 200000
+      }
+    ],
+    "inzhurTrade": {
+      "date": "2026-11-03",
+      "isin": "UA4000239016",
+      "quantity": 47,
+      "saleTotal": 49080.22,
+      "purchaseTotal": 49080.22
+    },
+    "icuCardFunding": {
+      "feeRate": 0.0015,
+      "maxTransactionsPerMonth": 2,
+      "maxMonthlyTotal": 350000,
+      "verificationAbove": 30000,
+      "creditTime": "next working day"
+    }
+  },
+  "gracePeriod": {
+    "calendarDays": 61,
+    "investedDays": 54
+  }
+}
