@@ -91,6 +91,7 @@
 const route = useRoute()
 const { t, locale, locales, setLocale } = useI18n()
 const localePath = useLocalePath()
+const { isUkrainianOnly } = useBlogTranslation()
 
 const isScrolled = ref(false)
 const isMenuOpen = ref(false)
@@ -109,8 +110,12 @@ const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value
 }
 
-const changeLocale = (code: (typeof locales.value)[number]['code']) => {
-  setLocale(code)
+const changeLocale = async (code: (typeof locales.value)[number]['code']) => {
+  if (code === 'en' && isUkrainianOnly.value) {
+    await navigateTo(localePath('/blog', code))
+  } else {
+    await setLocale(code)
+  }
   closeMenu()
 }
 

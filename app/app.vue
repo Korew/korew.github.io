@@ -10,6 +10,18 @@ import { useI18n } from 'vue-i18n'
 const i18nHead = useLocaleHead({ seo: true })
 const { t } = useI18n()
 const route = useRoute()
+const { isUkrainianOnly } = useBlogTranslation()
+
+const localeLinks = computed(() => {
+  const links = i18nHead.value.link ?? []
+  if (!isUkrainianOnly.value) {
+    return links
+  }
+
+  return links
+    .filter(link => link.rel !== 'alternate' || link.hreflang?.startsWith('uk'))
+    .map(link => ({ ...link, href: link.href?.replace(/\/+$/, '/') }))
+})
 
 const siteName = computed(() => t('Roman Korenchuk'))
 const siteRole = computed(() => t('Frontend Developer'))
@@ -30,7 +42,7 @@ useHead(() => ({
   titleTemplate: getTitleTemplate,
   htmlAttrs: i18nHead.value.htmlAttrs,
   link: [
-    ...(i18nHead.value.link ?? []),
+    ...localeLinks.value,
     {
       rel: 'icon',
       type: 'image/png',
