@@ -207,23 +207,6 @@ useLocalizedSeo({
 <style scoped>
 @reference "~/assets/css/main.css";
 
-@font-face {
-  font-family: Manrope;
-  src: url('/fonts/manrope-latin.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Manrope;
-  src: url('/fonts/manrope-cyrillic.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
 .blog-index {
   @apply mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-16;
   color: var(--color-secondary);

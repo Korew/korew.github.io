@@ -1,85 +1,50 @@
 <template>
-  <header class="header" :class="{ 'header--scrolled': isScrolled }">
-    <div class="header__inner">
-      <NuxtLinkLocale to="/">
+  <header ref="header" class="header site-chrome" @focusout="onFocusOut" @keydown.esc="onEscape">
+    <a class="skip-link" href="#main-content" @click="closeMenu">{{ t('nav.skipToContent') }}</a>
+    <div class="site-frame header__inner">
+      <NuxtLinkLocale class="brand" to="/" @click="closeMenu">
         <AppLogo />
       </NuxtLinkLocale>
+
       <button
+        ref="menuToggle"
         class="menu-toggle"
         type="button"
+        aria-controls="site-menu"
         :aria-expanded="isMenuOpen"
-        :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'"
-        @click="toggleMenu"
+        :aria-label="t(isMenuOpen ? 'nav.closeMenu' : 'nav.openMenu')"
+        @click="isMenuOpen = !isMenuOpen"
       >
-        <span class="menu-toggle__line" />
-        <span class="menu-toggle__line" />
-        <span class="menu-toggle__line" />
+        <span class="menu-toggle__line" aria-hidden="true" />
+        <span class="menu-toggle__line" aria-hidden="true" />
       </button>
-      <div class="menu" :class="isMenuOpen ? 'menu--open' : 'menu--closed'">
-        <button
-          v-if="isMenuOpen"
-          class="menu-close"
-          type="button"
-          aria-label="Close menu"
-          @click="closeMenu"
-        >
-          ✕
-        </button>
-        <nav class="nav">
+
+      <div id="site-menu" class="menu" :class="{ 'menu--open': isMenuOpen }">
+        <nav class="nav" :aria-label="t('nav.primary')">
           <NuxtLinkLocale
-            to="/skills"
-            :class="{ active: isActive('/skills') }"
+            v-for="section in sections"
+            :key="section"
+            class="nav__link"
+            :to="'/' + section"
+            :aria-current="currentSection(section)"
             @click="closeMenu"
           >
-            {{ t('nav.skills') }}
-          </NuxtLinkLocale>
-          <NuxtLinkLocale
-            to="/experience"
-            :class="{ active: isActive('/experience') }"
-            @click="closeMenu"
-          >
-            {{ t('nav.experience') }}
-          </NuxtLinkLocale>
-          <NuxtLinkLocale
-            to="/education"
-            :class="{ active: isActive('/education') }"
-            @click="closeMenu"
-          >
-            {{ t('nav.education') }}
-          </NuxtLinkLocale>
-          <NuxtLinkLocale
-            to="/tools"
-            :class="{ active: isActive('/tools') }"
-            @click="closeMenu"
-          >
-            {{ t('nav.tools') }}
-          </NuxtLinkLocale>
-          <NuxtLinkLocale
-            to="/blog"
-            :class="{ active: isActive('/blog') }"
-            @click="closeMenu"
-          >
-            {{ t('nav.blog') }}
-          </NuxtLinkLocale>
-          <NuxtLinkLocale
-            to="/contact"
-            :class="{ active: isActive('/contact') }"
-            @click="closeMenu"
-          >
-            {{ t('nav.contact') }}
+            {{ t('nav.' + section) }}
           </NuxtLinkLocale>
         </nav>
-        <div class="language-switcher">
-          <span class="language-switcher__icon" aria-hidden="true">
-            <Icon name="lucide:languages" class="size-4" />
-          </span>
+        <div class="languages" role="group" :aria-label="t('nav.language')">
+          <span class="languages__label">{{ t('nav.language') }}</span>
           <button
-            v-for="loc in locales"
-            :key="loc.code"
-            :class="{ active: locale === loc.code }"
-            @click="changeLocale(loc.code)"
+            v-for="item in locales"
+            :key="item.code"
+            class="languages__button"
+            type="button"
+            :lang="item.code"
+            :aria-label="item.name"
+            :aria-pressed="locale === item.code"
+            @click="changeLocale(item.code)"
           >
-            {{ loc.code.toUpperCase() }}
+            {{ item.code.toUpperCase() }}
           </button>
         </div>
       </div>
@@ -88,62 +53,72 @@
 </template>
 
 <script setup lang="ts">
+const sections = ['skills', 'experience', 'education', 'tools', 'blog', 'contact'] as const
 const route = useRoute()
 const { t, locale, locales, setLocale } = useI18n()
 const localePath = useLocalePath()
 const { isUkrainianOnly } = useBlogTranslation()
 
-const isScrolled = ref(false)
+const header = useTemplateRef('header')
+const menuToggle = useTemplateRef('menuToggle')
 const isMenuOpen = ref(false)
+let desktopMedia: MediaQueryList | undefined
 
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 0
+function closeMenu() {
+  isMenuOpen.value = false
 }
 
-const closeMenu = () => {
-  setTimeout(() => {
-    isMenuOpen.value = false
-  }, 0)
-}
-
-const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value
-}
-
-const changeLocale = async (code: (typeof locales.value)[number]['code']) => {
-  if (code === 'en' && isUkrainianOnly.value) {
-    await navigateTo(localePath('/blog', code))
-  } else {
-    await setLocale(code)
+function onEscape(event: KeyboardEvent) {
+  if (isMenuOpen.value) {
+    event.stopPropagation()
+    menuToggle.value?.focus()
+    closeMenu()
   }
-  closeMenu()
+}
+
+function onFocusOut(event: FocusEvent) {
+  if (event.relatedTarget instanceof Node && !header.value?.contains(event.relatedTarget)) {
+    closeMenu()
+  }
+}
+
+function onPointerDown(event: PointerEvent) {
+  if (event.target instanceof Node && !header.value?.contains(event.target)) {
+    closeMenu()
+  }
 }
 
 onMounted(() => {
-  handleScroll()
-  window.addEventListener('scroll', handleScroll, { passive: true })
+  document.addEventListener('pointerdown', onPointerDown)
+  desktopMedia = window.matchMedia('(min-width: 48rem)')
+  desktopMedia.addEventListener('change', closeMenu)
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('scroll', handleScroll)
-  document.body.style.overflow = ''
+  document.removeEventListener('pointerdown', onPointerDown)
+  desktopMedia?.removeEventListener('change', closeMenu)
 })
 
-watch(
-  () => route.path,
-  () => {
+watch(() => route.path, closeMenu)
+
+async function changeLocale(code: (typeof locales.value)[number]['code']) {
+  if (isMenuOpen.value) {
+    menuToggle.value?.focus()
     closeMenu()
   }
-)
+  if (code === 'en' && isUkrainianOnly.value) {
+    await navigateTo(localePath('/blog', code))
+  } else if (code !== locale.value) {
+    await setLocale(code)
+  }
+}
 
-watch(isMenuOpen, value => {
-  document.body.style.overflow = value ? 'hidden' : ''
-})
+function currentSection(section: (typeof sections)[number]) {
+  const target = localePath('/' + section).replace(/\/+$/, '')
+  const currentPath = route.path.replace(/\/+$/, '')
 
-const isActive = (path: string): boolean => {
-  const target = localePath(path)
-
-  return route.path === target || route.path.startsWith(`${target}/`)
+  if (currentPath === target) return 'page'
+  if (currentPath.startsWith(target + '/')) return 'location'
 }
 </script>
 
@@ -151,101 +126,172 @@ const isActive = (path: string): boolean => {
 @reference "~/assets/css/main.css";
 
 .header {
-  @apply sticky top-0 z-50;
-  @apply py-4 lg:py-8;
-  @apply border-b border-secondary;
-  @apply bg-white;
-}
-
-.header--scrolled {
-  @apply border-transparent shadow-md;
+  @apply sticky top-0 z-50 border-b;
+  border-color: var(--site-rule);
+  background: var(--color-white);
 }
 
 .header__inner {
-  @apply flex items-center gap-3;
-  @apply px-4 max-w-7xl mx-auto;
+  @apply flex items-center justify-between gap-4;
+  min-height: calc(var(--site-header-height) - 1px);
+}
+
+.brand {
+  @apply inline-flex shrink-0 items-center rounded-sm;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 1rem;
+  z-index: 1;
+}
+
+.skip-link:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus-visible {
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  background: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  outline: 2px solid var(--site-accent, currentColor);
+  outline-offset: 2px;
 }
 
 .menu-toggle {
-  @apply flex flex-col justify-center items-center gap-1.5;
-  @apply ml-auto h-10 w-10;
-  @apply text-secondary lg:hidden;
+  @apply relative grid size-10 shrink-0 cursor-pointer place-items-center rounded md:hidden;
 }
 
 .menu-toggle__line {
-  @apply block h-0.5 w-6 bg-current transition-transform duration-200;
+  @apply absolute h-0.5 w-4 rounded-full bg-current;
+  transition: transform 200ms var(--site-easing);
+}
+
+.menu-toggle__line:first-child {
+  transform: translateY(-3px);
+}
+
+.menu-toggle__line:last-child {
+  transform: translateY(3px);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:first-child {
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:last-child {
+  transform: rotate(-45deg);
 }
 
 .menu {
-  @apply ml-auto items-center gap-2;
-}
-
-.menu--closed {
-  @apply hidden lg:flex;
-}
-
-.menu--open {
-  @apply fixed inset-0 z-40;
-  @apply lg:static lg:z-auto;
-  @apply flex flex-col justify-center gap-8 lg:gap-4;
-  @apply lg:flex-row;
-  @apply px-8 lg:px-0;
-  @apply bg-white lg:bg-transparent;
-}
-
-.menu-close {
-  @apply absolute right-4 top-4 flex h-10 w-10 items-center justify-center;
-  @apply text-3xl leading-none text-secondary lg:hidden;
+  @apply hidden items-center gap-3 md:flex lg:gap-4;
 }
 
 .nav {
-  @apply flex;
+  @apply flex flex-wrap items-stretch lg:gap-2;
 }
 
-.nav a {
-  @apply px-2 py-1;
-  @apply rounded hover:underline;
-  @apply text-secondary font-semibold;
+.nav__link {
+  @apply relative flex items-center whitespace-nowrap px-2 text-sm font-semibold;
+  min-height: calc(var(--site-header-height) - 1px);
+  color: var(--site-muted);
+  transition: color 200ms var(--site-easing);
 }
 
-.nav a.active {
-  @apply text-primary;
+.nav__link:is(:hover, [aria-current]) {
+  color: var(--site-ink);
 }
 
-.language-switcher {
-  @apply flex items-center gap-2;
+.nav__link:focus-visible {
+  outline-offset: -3px;
 }
 
-.language-switcher__icon {
-  @apply inline-flex text-secondary;
+.nav__link[aria-current]::after {
+  @apply absolute inset-x-2 bottom-0 h-0.5;
+  background: var(--primary);
+  content: '';
 }
 
-.language-switcher button {
-  @apply cursor-pointer;
+.languages {
+  @apply flex shrink-0 items-center gap-1 border-s ps-3 lg:ps-4;
+  border-color: var(--site-rule);
 }
 
-.language-switcher button.active {
-  @apply font-bold;
-  @apply text-primary;
+.languages__label {
+  @apply hidden;
 }
 
-.menu--open .nav {
-  @apply mx-auto flex w-full max-w-sm flex-col items-center gap-4;
-  @apply lg:mx-0 lg:w-auto lg:max-w-none lg:flex-row lg:gap-0;
+.languages__button {
+  @apply h-8 min-w-8 cursor-pointer rounded px-1 text-xs font-bold;
+  color: var(--site-muted);
+  transition: background-color 200ms var(--site-easing), color 200ms var(--site-easing);
 }
 
-.menu--open .nav a {
-  @apply text-2xl;
-  @apply lg:text-base;
+.languages__button:hover,
+.menu-toggle:hover {
+  background: var(--site-panel);
 }
 
-.menu--open .language-switcher {
-  @apply mx-auto flex items-center justify-center gap-4;
-  @apply lg:mx-0 lg:justify-start lg:gap-2;
+.languages__button[aria-pressed="true"] {
+  background: var(--site-accent-bg);
+  color: var(--site-accent);
 }
 
-.menu--open .language-switcher button {
-  @apply text-xl;
-  @apply lg:text-base;
+@media (width < 48rem) {
+  .menu--open {
+    @apply absolute inset-x-0 top-full flex flex-col items-stretch gap-3 border-b px-4 pt-2 pb-4;
+    max-height: calc(100dvh - var(--site-header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-white);
+    border-color: var(--site-rule);
+    box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--secondary) 10%, transparent);
+  }
+
+  .nav {
+    @apply flex-col;
+  }
+
+  .nav__link {
+    @apply min-h-12 border-b px-3 text-base;
+    border-color: var(--site-rule);
+  }
+
+  .nav__link[aria-current] {
+    color: var(--site-accent);
+  }
+
+  .nav__link[aria-current]::after {
+    @apply inset-y-3 start-0 end-auto h-auto w-0.5 rounded-full;
+  }
+
+  .languages {
+    @apply border-0 px-3;
+  }
+
+  .languages__label {
+    @apply me-auto inline text-sm font-semibold;
+    color: var(--site-muted);
+  }
+
+  .languages__button {
+    @apply h-10 min-w-12 text-sm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle__line,
+  .nav__link,
+  .languages__button {
+    transition: none;
+  }
 }
 </style>

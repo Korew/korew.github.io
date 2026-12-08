@@ -7,10 +7,16 @@
     "education": "Освіта",
     "tools": "Інструменти",
     "blog": "Блог",
-    "contact": "Контакти"
+    "contact": "Контакти",
+    "primary": "Основна навігація",
+    "language": "Мова",
+    "openMenu": "Відкрити меню",
+    "closeMenu": "Закрити меню",
+    "skipToContent": "Перейти до вмісту"
   },
   "footer": {
-    "copyright": "© {year}. Роман Коренчук"
+    "copyright": "© {year} Роман Коренчук",
+    "socialLinks": "Соціальні мережі"
   },
   "pages": {
     "home": {

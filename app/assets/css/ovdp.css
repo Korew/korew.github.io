@@ -35,7 +35,7 @@
 }
 
 .blog-content--editorial :is(h2, h3, .ovdp-evidence-block) {
-  @apply scroll-mt-24 lg:scroll-mt-36;
+  scroll-margin-top: calc(var(--site-header-height) + 1.5rem);
 }
 
 .blog-content--editorial > p {

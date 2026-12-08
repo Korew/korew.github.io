@@ -7,10 +7,16 @@
     "education": "Education",
     "tools": "Tools",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "primary": "Main navigation",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content"
   },
   "footer": {
-    "copyright": "© {year}. Roman Korenchuk"
+    "copyright": "© {year} Roman Korenchuk",
+    "socialLinks": "Social links"
   },
   "pages": {
     "home": {

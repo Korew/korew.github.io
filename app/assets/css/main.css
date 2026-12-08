@@ -4,11 +4,48 @@
 :root {
   --primary: #42b883;
   --secondary: #35495e;
+  --site-header-height: 3.5rem;
 }
 
 @theme inline {
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope-cyrillic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+.site-chrome {
+  --site-ink: var(--color-slate-900);
+  --site-muted: var(--color-slate-600);
+  --site-rule: var(--color-slate-200);
+  --site-panel: var(--color-slate-50);
+  --site-accent: var(--color-emerald-800);
+  --site-accent-bg: var(--color-emerald-50);
+  --site-easing: cubic-bezier(0.32, 0.72, 0, 1);
+  color: var(--site-ink);
+  font-family: Manrope, var(--font-sans);
+}
+
+.site-frame {
+  @apply mx-auto max-w-7xl px-4 sm:px-8;
+}
+
+.site-chrome :is(a, button):focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
 }
 
 .blog-content pre code .line::before {

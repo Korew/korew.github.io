@@ -138,21 +138,6 @@ function dateLabel(value: string) {
 <style scoped>
 @reference "~/assets/css/main.css";
 
-@font-face {
-  font-family: Manrope;
-  src: url('/fonts/manrope-latin.woff2') format('woff2');
-  font-weight: 400 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Manrope;
-  src: url('/fonts/manrope-cyrillic.woff2') format('woff2');
-  font-weight: 400 700;
-  font-display: swap;
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
 .editorial-article {
   @apply mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-12;
   font-family: Manrope, var(--font-sans);
@@ -225,8 +210,14 @@ function dateLabel(value: string) {
 }
 
 .editorial-toc :is(nav, details) {
-  @apply rounded-xl border border-slate-200 p-4 lg:sticky lg:top-32;
-  @apply lg:max-h-[calc(100dvh-9rem)] lg:overflow-y-auto;
+  @apply rounded-xl border border-slate-200 p-4;
+
+  @variant lg {
+    position: sticky;
+    top: calc(var(--site-header-height) + 1rem);
+    max-height: calc(100dvh - var(--site-header-height) - 2rem);
+    overflow-y: auto;
+  }
 }
 
 .editorial-mobile-toc {

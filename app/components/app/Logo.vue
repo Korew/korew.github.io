@@ -1,27 +1,23 @@
 <template>
-  <div class="logo" :aria-label="fullName">
-    <template v-for="(word, index) in words" :key="word">
-      <span class="text-primary">{{ word.charAt(0) }}</span>
-      <span class="text-secondary">{{
-        `${word.slice(1)}${index < words.length - 1 ? ' ' : ''}`
-      }}</span>
-    </template>
-  </div>
+  <span class="logo">
+    <img class="logo__mark" src="/favicon-96x96.png" alt="" width="32" height="32">
+    {{ t('Roman Korenchuk') }}
+  </span>
 </template>
 
 <script setup lang="ts">
 const { t } = useI18n()
-
-const fullName = computed(() => t('Roman Korenchuk'))
-const words = computed(() => fullName.value.trim().split(/\s+/).filter(Boolean))
 </script>
 
 <style scoped>
-@reference "tailwindcss";
+@reference "~/assets/css/main.css";
 
 .logo {
-  @apply text-3xl md:text-4xl lg:text-5xl;
-  @apply font-bold;
-  @apply whitespace-nowrap;
+  @apply inline-flex items-center gap-2 whitespace-nowrap text-base font-bold tracking-tight;
+}
+
+.logo__mark {
+  @apply shrink-0 rounded-lg border;
+  border-color: var(--site-rule);
 }
 </style>

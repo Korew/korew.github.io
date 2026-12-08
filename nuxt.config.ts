@@ -120,6 +120,10 @@ declare module '#sitemap-pages' {
       },
     },
   },
+  fonts: {
+    // Manrope is already served from public/fonts by main.css.
+    families: [{ name: 'Manrope', provider: 'none' }],
+  },
 
   i18n: {
     defaultLocale: 'en',

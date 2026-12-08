@@ -2,7 +2,7 @@
   <div class="page">
     <AppHeader />
 
-    <main class="main">
+    <main id="main-content" class="main" tabindex="-1">
       <slot />
     </main>
 
@@ -20,5 +20,6 @@
 
 .main {
   @apply flex-grow;
+  scroll-margin-top: var(--site-header-height);
 }
 </style>
