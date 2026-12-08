@@ -96,7 +96,13 @@
     },
     "blog": {
       "title": "Blog",
-      "description": "Articles, notes, and insights."
+      "description": "Notes on web development, investing, and what I’ve learned in practice.",
+      "latest": "Latest post",
+      "archive": "Earlier posts",
+      "read": "Read the article",
+      "inEnglish": "In English",
+      "empty": "New posts will appear here when I publish them.",
+      "loadFailed": "The posts could not load. Refresh the page to try again."
     },
     "contact": {
       "title": "Contact Page",
