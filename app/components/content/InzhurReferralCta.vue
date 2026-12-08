@@ -5,19 +5,18 @@
     :class="`ovdp-referral--${placement}`"
   >
     <div>
-      <strong>{{ heading }}</strong>
+      <strong>Подарункові сертифікати за реєстрацію в Inzhur</strong>
       <p>
-        За стандартною програмою новий клієнт після реєстрації та верифікації за
-        запрошенням отримує
-        {{ ovdp.referral.standardCertificateCount }} сертифікатів Inzhur REIT. Я
-        теж отримую винагороду. Подарункові сертифікати можна продати через
-        {{ ovdp.referral.saleLockMonths }} місяців після нарахування. Для
-        реєстрації кредит не потрібен.
+        Якщо ви новий клієнт, після реєстрації за запрошенням і верифікації
+        ви отримаєте {{ ovdp.referral.standardCertificateCount }} сертифікатів
+        Inzhur REIT за стандартною програмою. Продати їх можна через
+        {{ ovdp.referral.saleLockMonths }} місяців після нарахування.
+        Для реєстрації кредит не потрібен. Я також отримую винагороду за запрошення.
       </p>
       <a href="https://www.inzhur.reit/referral-program">Умови реферальної програми Inzhur</a>
     </div>
     <ReferralLink class="ovdp-cta" :partner="ovdp.referral.primaryPartner">
-      {{ action }}
+      Зареєструватися в Inzhur
     </ReferralLink>
   </aside>
 </template>
@@ -27,18 +26,8 @@ import { ovdp } from '~/features/ovdp/model'
 import { referralLinks } from '../../../data/referral-links'
 import ReferralLink from './ReferralLink.vue'
 
-const props = defineProps<{
+defineProps<{
   placement: 'calculator' | 'registration' | 'conclusion'
 }>()
 const hasReferral = Boolean(referralLinks[ovdp.referral.primaryPartner]?.trim())
-const heading = computed(() =>
-  props.placement === 'conclusion'
-    ? 'Моє запрошення до Inzhur'
-    : 'Реєстрація в Inzhur'
-)
-const action = computed(() =>
-  props.placement === 'registration'
-    ? 'Відкрити запрошення'
-    : 'Перейти до Inzhur за запрошенням'
-)
 </script>
